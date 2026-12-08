@@ -1,0 +1,17 @@
+
+Running 12 tests using 1 worker
+
+  ✓   1 tests/e2e/parcours.spec.js:34:1 › E2E-01 page d’accueil : formulaires de connexion et d’inscription affichés (731ms)
+  ✓   2 tests/e2e/parcours.spec.js:41:1 › E2E-02 inscription refusée avec e-mail invalide et mot de passe trop court (486ms)
+  ✓   3 tests/e2e/parcours.spec.js:55:1 › E2E-03 inscription réussie avec message de succès (424ms)
+  ✓   4 tests/e2e/parcours.spec.js:65:1 › E2E-04 inscription avec un e-mail déjà utilisé → message d’erreur (370ms)
+  ✓   5 tests/e2e/parcours.spec.js:75:1 › E2E-05 connexion avec mauvais mot de passe → message d’erreur (385ms)
+  ✓   6 tests/e2e/parcours.spec.js:84:1 › E2E-06 connexion réussie → liste des chambres affichée sous forme de cartes (521ms)
+  ✓   7 tests/e2e/parcours.spec.js:91:1 › E2E-07 filtre par capacité et équipement (491ms)
+  ✓   8 tests/e2e/parcours.spec.js:100:1 › E2E-08 réservation avec fenêtre de confirmation puis chambre indisponible (641ms)
+  ✓   9 tests/e2e/parcours.spec.js:115:1 › E2E-09 refuser la confirmation n’enregistre aucune réservation (578ms)
+  ✓  10 tests/e2e/parcours.spec.js:127:1 › E2E-10 « Mes réservations » affiche chambre, date et créneau (655ms)
+  ✓  11 tests/e2e/parcours.spec.js:136:1 › E2E-11 annulation d’une réservation → passe dans l’historique (683ms)
+  ✓  12 tests/e2e/parcours.spec.js:146:1 › E2E-12 la session persiste au rechargement puis la déconnexion protège les pages (570ms)
+
+  12 passed (11.1s)

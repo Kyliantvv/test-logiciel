@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EasyBooking</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/rooms">EasyBooking</a>
+    <nav id="nav" hidden>
+      <a href="#/rooms" data-testid="nav-rooms">Chambres</a>
+      <a href="#/bookings" data-testid="nav-bookings">Mes réservations</a>
+      <span id="whoami" class="muted"></span>
+      <button id="logout-btn" class="btn btn-ghost" data-testid="logout">Se déconnecter</button>
+    </nav>
+  </header>
+
+  <div id="flash" role="status" aria-live="polite"></div>
+
+  <main>
+    <!-- Connexion / inscription -->
+    <section id="view-auth" class="view" hidden>
+      <div class="auth-grid">
+        <form id="login-form" class="card" novalidate>
+          <h1>Connexion</h1>
+          <label>E-mail<input name="email" type="email" autocomplete="email" required data-testid="login-email"></label>
+          <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required data-testid="login-password"></label>
+          <button class="btn" type="submit" data-testid="login-submit">Se connecter</button>
+          <p class="form-error" data-testid="login-error"></p>
+        </form>
+
+        <form id="register-form" class="card" novalidate>
+          <h1>Créer un compte</h1>
+          <label>Nom d’utilisateur<input name="username" autocomplete="username" required data-testid="register-username"></label>
+          <label>E-mail<input name="email" type="email" autocomplete="email" required data-testid="register-email"></label>
+          <label>Mot de passe<input name="password" type="password" autocomplete="new-password" required data-testid="register-password"></label>
+          <p class="hint">8 caractères minimum, avec une majuscule, une minuscule et un chiffre.</p>
+          <button class="btn" type="submit" data-testid="register-submit">Envoyer</button>
+          <p class="form-error" data-testid="register-error"></p>
+          <p class="form-success" data-testid="register-success"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Liste des chambres -->
+    <section id="view-rooms" class="view" hidden>
+      <h1>Chambres</h1>
+      <form id="filters" class="filters card">
+        <label>Date<input type="date" name="date" data-testid="filter-date"></label>
+        <label>Début<select name="startTime" data-testid="filter-start"></select></label>
+        <label>Fin<select name="endTime" data-testid="filter-end"></select></label>
+        <label>Capacité min.<input type="number" name="minCapacity" min="1" placeholder="—" data-testid="filter-capacity"></label>
+        <label>Équipement<select name="equipment" data-testid="filter-equipment">
+          <option value="">Tous</option>
+          <option>Écran</option><option>Tableau blanc</option><option>Vidéoprojecteur</option>
+          <option>Visioconférence</option><option>Climatisation</option><option>Sonorisation</option>
+        </select></label>
+        <button class="btn" type="submit" data-testid="filter-submit">Rechercher</button>
+      </form>
+      <p class="form-error" id="rooms-error" data-testid="rooms-error"></p>
+      <div id="rooms" class="grid" data-testid="rooms-list"></div>
+    </section>
+
+    <!-- Mes réservations -->
+    <section id="view-bookings" class="view" hidden>
+      <h1>Mes réservations</h1>
+      <h2>À venir</h2>
+      <table class="table"><thead><tr><th>Chambre</th><th>Date</th><th>Créneau</th><th>Statut</th><th></th></tr></thead>
+        <tbody id="bookings-upcoming" data-testid="bookings-upcoming"></tbody></table>
+      <h2>Historique</h2>
+      <table class="table"><thead><tr><th>Chambre</th><th>Date</th><th>Créneau</th><th>Statut</th></tr></thead>
+        <tbody id="bookings-past" data-testid="bookings-past"></tbody></table>
+    </section>
+  </main>
+
+  <!-- Confirmation -->
+  <dialog id="confirm-dialog" data-testid="confirm-dialog">
+    <form method="dialog">
+      <h2>Confirmer la réservation</h2>
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <button value="cancel" class="btn btn-ghost" data-testid="confirm-no">Annuler</button>
+        <button value="ok" class="btn" data-testid="confirm-yes">Confirmer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

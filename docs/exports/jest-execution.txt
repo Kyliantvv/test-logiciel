@@ -1,0 +1,140 @@
+  console.log
+    Mesures de performance :
+    {
+      "TP-01 moyenne health (ms)": 1.12,
+      "TP-02 p95 rooms (ms)": 0.72,
+      "TP-03 moyenne création réservation (ms)": 0.79,
+      "TP-04 dispo avec 10k réservations (ms)": 1.38,
+      "TP-05 historique 500 réservations (ms)": 2.45,
+      "TP-06 50 requêtes simultanées (ms)": 17.18,
+      "TP-08 inscription bcrypt 10 rounds (ms)": 68.79,
+      "TP-09 débit health (req/s)": 13614.67,
+      "TP-09 latence p99 (ms)": 1,
+      "TP-10 débit rooms (req/s)": 8465.34,
+      "TP-10 latence p99 rooms (ms)": 2,
+      "TP-11 croissance du tas (Mo)": 12.8
+    }
+
+      at Object.log (tests/performance/performance.test.js:41:13)
+
+PASS tests/performance/performance.test.js (7.479 s)
+  TP – Tests de performance
+    ✓ TP-01 temps de réponse de GET /api/health < 50 ms (moyenne sur 50 appels) (63 ms)
+    ✓ TP-02 GET /api/rooms : p95 < 100 ms sur 100 requêtes (76 ms)
+    ✓ TP-03 création de réservation < 100 ms en moyenne (50 réservations successives) (47 ms)
+    ✓ TP-04 vérification de disponibilité avec 10 000 réservations en base < 150 ms (36 ms)
+    ✓ TP-05 historique d’un utilisateur ayant 500 réservations < 200 ms (9 ms)
+    ✓ TP-06 charge : 50 requêtes GET /api/rooms simultanées, toutes en 200, en < 2 s (23 ms)
+    ✓ TP-07 concurrence : 20 réservations simultanées du même créneau → exactement 1 succès (84 ms)
+    ✓ TP-08 coût du hachage bcrypt en production (10 rounds) entre 10 ms et 1 s (70 ms)
+    ✓ TP-09 débit (autocannon, 10 connexions, 3 s) sur /api/health > 500 req/s sans erreur (3009 ms)
+    ✓ TP-10 débit authentifié (autocannon) sur /api/rooms : p99 < 200 ms (3008 ms)
+    ✓ TP-11 pas de fuite mémoire notable après 1 000 requêtes (< 50 Mo de croissance du tas) (513 ms)
+
+PASS tests/integration/api.test.js
+  TI – Intégration API REST + base SQLite
+    ✓ TI-01 POST /api/auth/register crée un compte (201 + message de succès) (13 ms)
+    ✓ TI-02 inscription avec un e-mail déjà utilisé → 409 et message explicite (8 ms)
+    ✓ TI-03 inscription avec e-mail mal formé ou mot de passe faible → 400 (8 ms)
+    ✓ TI-04 connexion valide → session ouverte, /api/auth/me renvoie l’utilisateur (23 ms)
+    ✓ TI-05 connexion avec mauvais mot de passe → 401 (7 ms)
+    ✓ TI-06 la session persiste entre requêtes puis est détruite à la déconnexion (12 ms)
+    ✓ TI-07 GET /api/rooms renvoie la liste avec nom, capacité, équipements et disponibilité (6 ms)
+    ✓ TI-08 filtres combinés capacité + équipement (7 ms)
+    ✓ TI-09 la disponibilité sur un créneau reflète les réservations existantes (8 ms)
+    ✓ TI-10 GET /api/rooms/:id/schedule renvoie les créneaux occupés de la journée (9 ms)
+    ✓ TI-11 chambre inexistante → 404 (8 ms)
+    ✓ TI-12 réservation d’un créneau libre → 201 puis visible dans /api/bookings (7 ms)
+    ✓ TI-13 double réservation d’un même créneau par deux utilisateurs → 409 (9 ms)
+    ✓ TI-14 annulation d’une réservation → statut cancelled, créneau de nouveau réservable (7 ms)
+    ✓ TI-15 l’historique sépare les réservations passées (isPast) et à venir (12 ms)
+    ✓ TI-16 l’interface web est servie sur / et route inconnue de l’API → 404 JSON (4 ms)
+
+PASS tests/security/security.test.js
+  TS – Tests de sécurité
+    ✓ TS-01 contrôle d’accès : toutes les routes protégées renvoient 401 sans session (13 ms)
+    ✓ TS-02 injection SQL dans le formulaire de connexion → refusée (401), pas de contournement (16 ms)
+    ✓ TS-03 injection SQL dans les filtres → aucune altération de la base (8 ms)
+    ✓ TS-04 XSS : un nom d’utilisateur contenant du HTML/JS est refusé (2 ms)
+    ✓ TS-05 les mots de passe sont hachés (bcrypt) et jamais renvoyés par l’API (6 ms)
+    ✓ TS-06 message d’erreur identique pour e-mail inconnu et mauvais mot de passe (pas d’énumération) (10 ms)
+    ✓ TS-07 IDOR : un utilisateur ne peut ni voir ni annuler la réservation d’un autre (12 ms)
+    ✓ TS-08 le cookie de session est HttpOnly et SameSite=Strict (5 ms)
+    ✓ TS-09 fixation de session : l’identifiant de session change à la connexion (7 ms)
+    ✓ TS-10 limitation du nombre de tentatives de connexion (anti brute-force) → 429 (13 ms)
+    ✓ TS-11 en-têtes de sécurité HTTP présents (CSP, X-Frame, nosniff) et X-Powered-By masqué (2 ms)
+    ✓ TS-12 CSRF : une requête POST envoyée comme formulaire HTML est rejetée (415) (5 ms)
+    ✓ TS-13 robustesse : JSON malformé ou trop volumineux → 400/413 sans fuite de pile d’appels (3 ms)
+    ✓ TS-14 types inattendus (tableau/objet au lieu de chaîne) → 400 et non 500 (2 ms)
+    ✓ TS-15 manipulation de paramètres : identifiant de réservation non numérique → 400 (5 ms)
+
+PASS tests/unit/services.test.js
+  TU – Logique métier (services.js) sur base en mémoire
+    ✓ TU-23 la base est initialisée avec les chambres de démonstration (1 ms)
+    ✓ TU-24 register normalise l’e-mail en minuscules et ne renvoie pas le hash (4 ms)
+    ✓ TU-25 register stocke un hash bcrypt et non le mot de passe en clair (2 ms)
+    ✓ TU-26 register lève une erreur 409 si l’e-mail existe déjà (3 ms)
+    ✓ TU-27 login renvoie l’utilisateur pour des identifiants corrects (3 ms)
+    ✓ TU-28 login lève une erreur 401 pour un mauvais mot de passe (3 ms)
+    ✓ TU-29 listRooms filtre par capacité minimale (1 ms)
+    ✓ TU-30 listRooms filtre par équipement (insensible à la casse)
+    ✓ TU-31 createBooking puis isRoomFree renvoie false sur le créneau réservé (1 ms)
+    ✓ TU-32 cancelBooking libère le créneau (2 ms)
+    ✓ TU-33 une chambre désactivée ne peut pas être réservée (2 ms)
+
+PASS tests/unit/validators.test.js
+  TU – Validation des entrées (validators.js)
+    validateEmail
+      ✓ TU-01 accepte une adresse e-mail valide (1 ms)
+      ✓ TU-02 refuse le format invalide « jean.dupont »
+      ✓ TU-02 refuse le format invalide « jean@ »
+      ✓ TU-02 refuse le format invalide « @ecole.fr »
+      ✓ TU-02 refuse le format invalide « jean@ecole »
+      ✓ TU-02 refuse le format invalide « jean dupont@ecole.fr »
+      ✓ TU-03 refuse une adresse vide ou absente
+    validatePassword
+      ✓ TU-04 accepte un mot de passe conforme
+      ✓ TU-05 refuse un mot de passe de moins de 8 caractères (valeur limite 7)
+      ✓ TU-06 accepte exactement 8 caractères (valeur limite) (1 ms)
+      ✓ TU-07 exige une majuscule, une minuscule et un chiffre
+      ✓ TU-08 refuse un mot de passe de plus de 72 caractères
+    validateUsername
+      ✓ TU-09 accepte un nom d’utilisateur valide
+      ✓ TU-10 refuse les noms trop courts ou contenant des caractères spéciaux
+    validateSlot
+      ✓ TU-11 accepte un créneau futur valide
+      ✓ TU-12 refuse une date inexistante (31 février)
+      ✓ TU-13 refuse une heure de fin antérieure ou égale au début
+      ✓ TU-14 refuse un créneau hors des heures d’ouverture (08:00-20:00)
+      ✓ TU-15 accepte les bornes 08:00 et 20:00 (valeurs limites) (1 ms)
+      ✓ TU-16 refuse une durée supérieure à 4 heures
+      ✓ TU-17 refuse un créneau qui ne tombe pas sur une demi-heure
+      ✓ TU-18 refuse un créneau dans le passé
+      ✓ TU-19 refuse un format d’heure invalide
+    overlaps / timeToMinutes
+      ✓ TU-20 convertit HH:MM en minutes
+      ✓ TU-21 détecte un chevauchement partiel ou total
+      ✓ TU-22 des créneaux bout à bout ne se chevauchent pas
+
+📦 report is created on: /Users/kylian/Desktop/noel/easybooking/reports/jest/rapport-tests.html
+---------------|---------|----------|---------|---------|-------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------|---------|----------|---------|---------|-------------------
+All files      |   94.57 |    83.33 |   98.07 |   97.64 |                   
+ app.js        |   92.59 |    60.71 |     100 |   95.77 | 118,154-155       
+ db.js         |     100 |    33.33 |     100 |     100 | 18-52             
+ services.js   |   94.17 |     84.7 |   96.15 |   97.64 | 40,51             
+ validators.js |   96.82 |    93.75 |     100 |     100 | 20,26,61-62       
+---------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 94.57% ( 244/258 )
+Branches     : 83.33% ( 150/180 )
+Functions    : 98.07% ( 51/52 )
+Lines        : 97.64% ( 207/212 )
+================================================================================
+Test Suites: 5 passed, 5 total
+Tests:       79 passed, 79 total
+Snapshots:   0 total
+Time:        8.072 s
+Ran all test suites.

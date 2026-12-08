@@ -1,0 +1,37 @@
+{
+  "name": "easybooking",
+  "version": "1.0.0",
+  "description": "EasyBooking – application web de réservation de chambres (projet Test logiciel M1)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "NODE_ENV=test jest --runInBand",
+    "test:unit": "NODE_ENV=test jest tests/unit",
+    "test:integration": "NODE_ENV=test jest tests/integration",
+    "test:security": "NODE_ENV=test jest tests/security",
+    "test:performance": "NODE_ENV=test jest tests/performance --runInBand",
+    "test:coverage": "NODE_ENV=test jest --runInBand --coverage",
+    "test:e2e": "playwright test",
+    "test:all": "npm run test:coverage && npm run test:e2e"
+  },
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "autocannon": "^9.0.0",
+    "jest": "^30.5.2",
+    "jest-html-reporters": "^4.0.0",
+    "supertest": "^7.3.2"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}
