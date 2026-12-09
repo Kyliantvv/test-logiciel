@@ -2,7 +2,7 @@
 
 module.exports = {
   testEnvironment: 'node',
-  testMatch: ['<rootDir>/tests/{unit,integration,security,performance}/**/*.test.js'],
+  testMatch: ['**/tests/{unit,integration,security,performance}/**/*.test.js'],
   collectCoverageFrom: ['src/**/*.js', '!src/server.js'],
   coverageDirectory: 'reports/coverage',
   coverageReporters: ['text', 'text-summary', 'html', 'json-summary'],
