@@ -1,5 +1,7 @@
 # EasyBooking
 
+[![Tests](https://github.com/Kyliantvv/test-logiciel/actions/workflows/tests.yml/badge.svg)](https://github.com/Kyliantvv/test-logiciel/actions/workflows/tests.yml)
+
 Mini application web de réservation de chambres (projet M1 – Test logiciel), avec sa campagne de tests automatisés : unitaires, intégration, sécurité, performance et bout en bout.
 
 **Auteurs :** Victor Duwat, Kylian Guillermier
@@ -41,6 +43,8 @@ Ouvrir ensuite http://localhost:3000, créer un compte, se connecter et réserve
 | `LOGIN_RATE_LIMIT` | `10` | Tentatives de connexion par 15 min et par IP |
 
 ## Tests
+
+Les tests sont relancés automatiquement par GitHub Actions ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)) à chaque push sur `main` et à chaque pull request : les 79 tests Jest avec couverture sous Ubuntu et sous Windows, puis les 12 tests E2E dans Google Chrome. Les rapports HTML et les captures sont joints à chaque exécution (onglet **Actions**, section *Artifacts*).
 
 | Commande | Contenu |
 |---|---|

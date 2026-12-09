@@ -1,0 +1,52 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  jest:
+    name: Jest (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Tests unitaires, intégration, sécurité et performance + couverture
+        run: npm run test:coverage
+      - name: Rapports Jest et couverture
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-jest-${{ matrix.os }}
+          path: reports/
+
+  e2e:
+    name: E2E Playwright (Chrome)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Tests de bout en bout (Google Chrome, préinstallé sur le runner)
+        run: npm run test:e2e
+      - name: Rapport Playwright et captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-e2e
+          path: |
+            reports/e2e/
+            test-results/
