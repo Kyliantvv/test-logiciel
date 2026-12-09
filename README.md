@@ -2,6 +2,8 @@
 
 Mini application web de réservation de chambres (projet M1 – Test logiciel), avec sa campagne de tests automatisés : unitaires, intégration, sécurité, performance et bout en bout.
 
+**Auteurs :** Victor Duwat, Kylian Guillermier
+
 **Dépôt Git :** https://github.com/Kyliantvv/test-logiciel
 
 ## Livrables

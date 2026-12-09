@@ -6,6 +6,7 @@
 | **Module** | Test logiciel – M1 DEV |
 | **Version testée** | 1.0.0 |
 | **Date** | Décembre 2026 |
+| **Auteurs** | Victor Duwat, Kylian Guillermier |
 | **Dépôt Git** | https://github.com/Kyliantvv/test-logiciel |
 | **Référentiel** | Sujet « Projet M1 EasyBooking » (fonctions 1 à 5 + interface/API) |
 
@@ -118,11 +119,11 @@ Le sujet laisse certaines règles ouvertes. Elles ont été fixées ainsi et ser
 
 | Élément | Valeur |
 |---|---|
-| Système | macOS (Darwin 27) |
-| Runtime | Node.js 26.8.1 |
+| Système | macOS (Darwin 27) ; campagne rejouée sous Windows 11 |
+| Runtime | Node.js 26.8.1 (macOS), Node.js 24.19.0 (Windows) |
 | Framework web | Express 5 |
 | Base de données | SQLite (`node:sqlite`) |
-| Navigateur E2E | Google Chrome (canal `chrome` de Playwright) |
+| Navigateur E2E | Google Chrome (canal `chrome` de Playwright) ; Chromium de Playwright sous Windows |
 | Outils | Jest 30, Supertest, Playwright, Autocannon, jest-html-reporters |
 
 ## 6. Matrice de traçabilité exigences ↔ tests
