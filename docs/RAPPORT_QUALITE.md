@@ -4,6 +4,7 @@
 |---|---|
 | **Version évaluée** | 1.0.0 |
 | **Date** | Décembre 2026 |
+| **Dépôt Git** | https://github.com/Kyliantvv/test-logiciel |
 | **Documents liés** | [Plan de test](PLAN_DE_TEST.md) · [Fiche de tests](FICHE_DE_TESTS.md) · [Documentation API](API.md) |
 
 ## 1. Résumé

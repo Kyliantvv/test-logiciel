@@ -4,6 +4,7 @@
 |---|---|
 | **Campagne** | Campagne n°1 + non-régression après correction de ANO-01 |
 | **Date d’exécution** | Décembre 2026 |
+| **Dépôt Git** | https://github.com/Kyliantvv/test-logiciel |
 | **Environnement** | macOS, Node.js 26.8.1, Google Chrome (voir Plan de test § 5) |
 | **Preuves d’exécution** | [`exports/jest-execution.txt`](exports/jest-execution.txt) (Jest, sortie détaillée + couverture) · [`exports/e2e-execution.txt`](exports/e2e-execution.txt) (Playwright) · captures dans [`captures/`](captures/) |
 | **Rapports HTML** (générés par `npm run test:coverage` / `npm run test:e2e`) | `reports/jest/rapport-tests.html` · `reports/coverage/index.html` · `reports/e2e/index.html` |

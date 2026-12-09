@@ -6,6 +6,7 @@
 | **Module** | Test logiciel – M1 DEV |
 | **Version testée** | 1.0.0 |
 | **Date** | Décembre 2026 |
+| **Dépôt Git** | https://github.com/Kyliantvv/test-logiciel |
 | **Référentiel** | Sujet « Projet M1 EasyBooking » (fonctions 1 à 5 + interface/API) |
 
 ---

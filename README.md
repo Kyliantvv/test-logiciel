@@ -2,6 +2,8 @@
 
 Mini application web de réservation de chambres (projet M1 – Test logiciel), avec sa campagne de tests automatisés : unitaires, intégration, sécurité, performance et bout en bout.
 
+**Dépôt Git :** https://github.com/Kyliantvv/test-logiciel
+
 ## Livrables
 
 | Livrable | Emplacement |
@@ -11,6 +13,7 @@ Mini application web de réservation de chambres (projet M1 – Test logiciel), 
 | Code des tests automatisés | [tests/](tests/) |
 | Rapport de synthèse qualité | [docs/RAPPORT_QUALITE.md](docs/RAPPORT_QUALITE.md) |
 | Documentation de l’API | [docs/API.md](docs/API.md) |
+| Lien Git du projet | https://github.com/Kyliantvv/test-logiciel |
 
 ## Prérequis
 
@@ -20,6 +23,8 @@ Mini application web de réservation de chambres (projet M1 – Test logiciel), 
 ## Installation et lancement
 
 ```bash
+git clone https://github.com/Kyliantvv/test-logiciel.git
+cd test-logiciel
 npm install
 npm start
 ```
