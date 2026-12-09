@@ -29,6 +29,8 @@ La campagne a trouvé **1 anomalie réelle de l’application (ANO-01, majeure)*
 
 Durée d’exécution : 8,1 s pour les 79 tests Jest (dont 6 s de tests de charge Autocannon) et 11,1 s pour les 12 tests E2E dans Chrome.
 
+La campagne est aussi rejouée automatiquement par GitHub Actions ([`.github/workflows/tests.yml`](../.github/workflows/tests.yml)) à chaque push sur `main` : les 79 tests Jest avec couverture sous Ubuntu et sous Windows, et les 12 tests E2E dans Google Chrome. Les trois exécutions réussissent ; les rapports HTML et les captures sont joints à chaque exécution (onglet *Actions* du dépôt).
+
 ### 2.2 Couverture de code (`src/`, Jest)
 
 | Fichier | Instructions | Branches | Fonctions | Lignes |
@@ -110,7 +112,7 @@ Deux erreurs se trouvaient dans les **tests** et non dans l’application (oracl
 | # | Recommandation | Priorité |
 |---|---|---|
 | R1 | Avant une mise en production : HTTPS et cookie `secure` (option déjà prévue, `secureCookies`), secret de session fixé via `SESSION_SECRET` (déjà lu par l’application, sinon un secret aléatoire est généré à chaque démarrage), stockage des sessions hors mémoire (Redis ou SQLite) | Haute |
-| R2 | Lancer les tests automatiquement à chaque `push` dans une intégration continue (GitHub Actions : `npm test` puis `npm run test:e2e`) | Haute |
+| R2 | ~~Lancer les tests automatiquement à chaque `push` dans une intégration continue~~ **Réalisé** : workflow GitHub Actions (Jest sous Ubuntu et Windows, E2E dans Chrome) | Haute |
 | R3 | Étendre les tests E2E à Firefox et Safari (WebKit), qui ne sont pas testés actuellement | Moyenne |
 | R4 | Ajouter un audit d’accessibilité (axe-core avec Playwright) | Moyenne |
 | R5 | Mettre Jest à jour dès qu’une version corrige la dépendance `glob` | Basse |
@@ -118,4 +120,4 @@ Deux erreurs se trouvaient dans les **tests** et non dans l’application (oracl
 
 ## 8. Conclusion
 
-Toutes les fonctions du sujet sont en place. Elles sont vérifiées par 87 cas de test automatisés sur 5 niveaux, rejouables avec `npm test` et `npm run test:e2e`. Le code de l’application est couvert à près de 98 % des lignes. L’anomalie trouvée a été corrigée, et aucune faille de sécurité ni problème de performance n’a été relevé sur le périmètre testé. **EasyBooking 1.0.0 est jugée conforme et apte à la livraison**, sous réserve des recommandations R1 et R2 avant toute mise en production réelle.
+Toutes les fonctions du sujet sont en place. Elles sont vérifiées par 87 cas de test automatisés sur 5 niveaux, rejouables avec `npm test` et `npm run test:e2e`. Le code de l’application est couvert à près de 98 % des lignes. L’anomalie trouvée a été corrigée, et aucune faille de sécurité ni problème de performance n’a été relevé sur le périmètre testé. **EasyBooking 1.0.0 est jugée conforme et apte à la livraison**, sous réserve de la recommandation R1 avant toute mise en production réelle. Les tests sont rejoués automatiquement à chaque push grâce à GitHub Actions (R2, réalisée).
